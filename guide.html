@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get natural speech from text: VichStudio guide</title>
+<meta name="description" content="Practical settings for natural text to speech: punctuation, seeds, CFG, diffusion steps, voice samples and fixes for common problems.">
+<link rel="canonical" href="https://vichhekachhum.github.io/guide.html">
+<meta property="og:title" content="How to get natural speech from text: VichStudio guide">
+<meta property="og:description" content="Practical settings for natural text to speech: punctuation, seeds, CFG, diffusion steps, voice samples and fixes for common problems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vichhekachhum.github.io/guide.html">
+<meta name="theme-color" content="#b0202e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b0202e'/><path d='M7 13v6M12 9v14M17 6v20M22 11v10M27 14v4' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="">
+<header>
+  <div class="bar">
+    <a class="brand" href="./" translate="no"><i aria-hidden="true"></i>VichStudio</a>
+    <nav aria-label="Main"><a href="./">Studio</a><a href="guide.html" aria-current=page>Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div id="lang"></div>
+  </div>
+</header>
+<main class="article" lang="en" data-page="guide">
+<h1>How to get natural speech from text</h1>
+<p class="lead">Small changes to the text and the voice sample usually matter more than the sliders. This guide goes through them in the order worth trying.</p>
+
+<h2>1. Load the right model</h2>
+<p>The page offers two versions of the same model. The 8-bit version stays closest to the original. In our check, its first output step matched the original model with a similarity of 0.9996. The 4-bit version scored 0.988 on the same check, downloads faster and needs about 2 GB less graphics memory.</p>
+<p>Start with 8-bit if your graphics card has 6 GB or more. Choose 4-bit if loading fails, or if other programs are using the card.</p>
+
+<h2>2. Write for the ear</h2>
+<ul>
+<li><strong>Keep sentences short.</strong> The studio splits long text at sentence ends, so clear endings give it good places to pause.</li>
+<li><strong>Use punctuation as breathing marks.</strong> Commas and full stops guide the rhythm. In Khmer, end sentences with ។ and leave spaces between phrases.</li>
+<li><strong>Spell out what could be read two ways.</strong> Write “twenty twenty-six” or “two thousand”, whichever you want to hear. Do the same with symbols and abbreviations.</li>
+<li><strong>Test one paragraph first.</strong> It takes seconds, and tells you whether the voice fits before you generate a whole story.</li>
+</ul>
+
+<h2>3. Pick a voice</h2>
+<h3>Design a new voice</h3>
+<p>Describe the speaker in plain English: age, gender, tone and pace. “A warm storyteller, slow and expressive” is more useful than “good voice”. For text longer than one part, the studio uses the first part as the sample for the rest, so the voice does not change halfway.</p>
+<h3>Clone a sample</h3>
+<p>Use 5 to 20 seconds from one speaker, with no music and little echo. Cut the clip at a pause instead of in the middle of a word. If you type exactly what the sample says, the model continues from that recording, which usually brings the voice closer. The style description is switched off in that mode.</p>
+<p>Clone only your own voice or a voice you have permission to use.</p>
+
+<aside class="ad" data-slot="article" hidden><small>Advertisement</small></aside>
+
+<h2>4. Then adjust the settings</h2>
+<div class="table"><table>
+<tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">When to change it</th></tr>
+<tr><th scope="row">Seed</th><td>Random</td><td>Generate three or four times, then reuse the seed you like best. This often changes the delivery more than anything else.</td></tr>
+<tr><th scope="row">CFG</th><td>2.0</td><td>Try 1.5 to 1.8 if speech sounds stiff. Go up to 2.3 if words are skipped or the voice drifts from the sample.</td></tr>
+<tr><th scope="row">Diffusion steps</th><td>10</td><td>Try 15 for a cleaner result. More steps take longer.</td></tr>
+</table></div>
+<p>Change one setting at a time and keep the seed fixed. Otherwise you cannot tell which change made the difference.</p>
+
+<h2>Fix common problems</h2>
+<dl>
+<dt>The Generate button stays grey</dt><dd>The model is not loaded yet. Press Load model and wait for “Model ready”.</dd>
+<dt>Loading fails or the browser stops responding</dt><dd>Your graphics memory is probably full. Close games, video editors and other tabs, then try the 4-bit model.</dd>
+<dt>Live playback has gaps</dt><dd>Your graphics card is slower than real time. Turn off “Play while generating” and play the finished file.</dd>
+<dt>The audio is cut off</dt><dd>Sometimes the model does not find the end of a sentence. Try another seed, or shorten the sentence.</dd>
+<dt>The wrong graphics card is used</dt><dd>On a laptop with two cards, set your browser to “High performance” in the graphics settings of Windows, then restart it.</dd>
+</dl>
+</main>
+<footer>
+  <div class="foot">
+    <p>Your text and audio never leave this computer.</p>
+    <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="ads.js"></script>
+</body>
+</html>

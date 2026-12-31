@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About VichStudio</title>
+<meta name="description" content="What VichStudio is, how it runs a speech model inside your browser, and how the conversion was checked.">
+<link rel="canonical" href="https://vichhekachhum.github.io/about.html">
+<meta property="og:title" content="About VichStudio">
+<meta property="og:description" content="What VichStudio is, how it runs a speech model inside your browser, and how the conversion was checked.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vichhekachhum.github.io/about.html">
+<meta name="theme-color" content="#b0202e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b0202e'/><path d='M7 13v6M12 9v14M17 6v20M22 11v10M27 14v4' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="">
+<header>
+  <div class="bar">
+    <a class="brand" href="./" translate="no"><i aria-hidden="true"></i>VichStudio</a>
+    <nav aria-label="Main"><a href="./">Studio</a><a href="guide.html">Guide</a><a href="about.html" aria-current=page>About</a><a href="contact.html">Contact</a></nav>
+    <div id="lang"></div>
+  </div>
+</header>
+<main class="article" lang="en" data-page="about">
+<h1>About this site</h1>
+<p class="lead">VichStudio is a free page for turning text into speech. The speech model runs inside your browser instead of on a rented server.</p>
+
+<h2>Why it works this way</h2>
+<p>Most speech tools send your words and recordings to a company’s computers. Voices are personal, so this site takes the other route: it brings the model to you. That is why the first visit needs a large download, and why a capable graphics card helps.</p>
+<h2>The model</h2>
+<p>The voices come from <a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a>, published by OpenBMB under the Apache 2.0 licence. It supports 30 languages, including Khmer, and produces 48 kHz audio. This site is independent and is not affiliated with or endorsed by OpenBMB.</p>
+<h2>How it was made to fit a browser</h2>
+<p>The original model files are more than 4.5 GB. We converted them to small ONNX graphs, compressed the weights to 8 or 4 bits, and run them with ONNX Runtime Web. The speech decoder keeps its state between steps, so audio can play while the rest is still being made.</p>
+<p>We compared the converted parts with the original PyTorch model using the same input and the same random noise. The audio decoder matched to six decimal places, and the first latent step of the 8-bit model reached a similarity of 0.9996. After that, small rounding differences lead to a slightly different, equally valid reading, as with any model of this type.</p>
+<h2>Limits</h2>
+<p>Generated speech can contain mistakes. Names, numbers and mixed languages deserve a careful listen before you publish. Please tell your audience when a voice is generated.</p>
+</main>
+<footer>
+  <div class="foot">
+    <p>Your text and audio never leave this computer.</p>
+    <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="ads.js"></script>
+</body>
+</html>

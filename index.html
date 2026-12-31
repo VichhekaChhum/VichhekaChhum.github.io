@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VichStudio: free text to speech and voice cloning in your browser</title>
+<meta name="description" content="Turn text into natural speech in 30 languages, including Khmer and English. Runs on your own GPU with WebGPU, so nothing is uploaded.">
+<link rel="canonical" href="https://vichhekachhum.github.io/">
+<meta property="og:title" content="VichStudio: free text to speech and voice cloning in your browser">
+<meta property="og:description" content="Turn text into natural speech in 30 languages, including Khmer and English. Runs on your own GPU with WebGPU, so nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vichhekachhum.github.io/">
+<meta name="theme-color" content="#b0202e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b0202e'/><path d='M7 13v6M12 9v14M17 6v20M22 11v10M27 14v4' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="home">
+<header>
+  <div class="bar">
+    <a class="brand" href="./" translate="no"><i aria-hidden="true"></i>VichStudio</a>
+    <nav aria-label="Main"><a href="./" aria-current=page>Studio</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div id="lang"></div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Turn text into speech on your own GPU</h1>
+      <p>Design a new voice or clone a sample, in Khmer, English and 28 other languages. Free, with no account.</p>
+    </div>
+    <svg class="art" viewBox="0 0 440 220" aria-hidden="true"><defs><pattern id="krama" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="var(--cloth)"/><path d="M0 0h9v18H0z M0 0h18v9H0z" fill="var(--brand)" opacity=".5"/><path d="M0 0h9v9H0z" fill="var(--brand)"/></pattern></defs><g fill="url(#krama)"><rect x="0" y="103" width="9" height="14" rx="1.5"/><rect x="13" y="94" width="9" height="31" rx="1.5"/><rect x="26" y="76" width="9" height="68" rx="1.5"/><rect x="39" y="75" width="9" height="70" rx="1.5"/><rect x="52" y="69" width="9" height="81" rx="1.5"/><rect x="65" y="83" width="9" height="53" rx="1.5"/><rect x="78" y="68" width="9" height="83" rx="1.5"/><rect x="91" y="40" width="9" height="139" rx="1.5"/><rect x="104" y="46" width="9" height="128" rx="1.5"/><rect x="117" y="44" width="9" height="131" rx="1.5"/><rect x="130" y="73" width="9" height="74" rx="1.5"/><rect x="143" y="52" width="9" height="115" rx="1.5"/><rect x="156" y="21" width="9" height="177" rx="1.5"/><rect x="169" y="3" width="9" height="214" rx="1.5"/><rect x="182" y="38" width="9" height="143" rx="1.5"/><rect x="195" y="62" width="9" height="95" rx="1.5"/><rect x="208" y="34" width="9" height="152" rx="1.5"/><rect x="221" y="3" width="9" height="214" rx="1.5"/><rect x="234" y="6" width="9" height="207" rx="1.5"/><rect x="247" y="29" width="9" height="162" rx="1.5"/><rect x="260" y="48" width="9" height="124" rx="1.5"/><rect x="273" y="55" width="9" height="110" rx="1.5"/><rect x="286" y="13" width="9" height="194" rx="1.5"/><rect x="299" y="29" width="9" height="162" rx="1.5"/><rect x="312" y="48" width="9" height="124" rx="1.5"/><rect x="325" y="72" width="9" height="76" rx="1.5"/><rect x="338" y="65" width="9" height="90" rx="1.5"/><rect x="351" y="42" width="9" height="135" rx="1.5"/><rect x="364" y="58" width="9" height="103" rx="1.5"/><rect x="377" y="64" width="9" height="91" rx="1.5"/><rect x="390" y="84" width="9" height="52" rx="1.5"/><rect x="403" y="89" width="9" height="41" rx="1.5"/><rect x="416" y="88" width="9" height="43" rx="1.5"/><rect x="429" y="100" width="9" height="19" rx="1.5"/></g></svg>
+  </section>
+
+  <section id="setup" aria-labelledby="setup-title">
+    <div class="setup-head">
+      <h2 id="setup-title">Load model</h2>
+      <p id="gpu">Do this once per visit</p>
+    </div>
+    <div class="variants" role="radiogroup" aria-label="Model version">
+      <label><input type="radio" name="variant" value="q8" checked><span><b>High quality (8-bit)</b><small id="size-q8"></small></span></label>
+      <label><input type="radio" name="variant" value="q4"><span><b>Light (4-bit)</b><small id="size-q4"></small></span></label>
+    </div>
+    <div class="row">
+      <button id="load" class="primary">Load model</button>
+      <button id="pick" type="button">Load from models folder</button>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+    </div>
+    <small class="note">The model is transferred to the browser once, then kept. If you have the models folder on this computer, loading from it is faster.</small>
+    <div id="load-progress" hidden><progress max="1" value="0" aria-label="Model loading"></progress><span></span></div>
+  </section>
+
+  <form id="form">
+    <div class="write">
+      <label class="field" for="text">Text</label>
+      <textarea id="text" rows="11" placeholder="Type in English, Khmer, Chinese, Thai, Vietnamese or another language">Hello! I am a voice made by VoxCPM2, running right inside your own browser.</textarea>
+      <div class="row between"><small id="count"></small><small>30 languages, detected automatically</small></div>
+      <div class="row go">
+        <button id="go" class="primary" disabled>Generate voice</button>
+        <button id="stop" type="button" hidden>Stop</button>
+        <span id="status" role="status">Load the model first</span>
+      </div>
+      <label class="check"><input id="live" type="checkbox"> Play while generating</label>
+      <p id="error" role="alert" hidden></p>
+    </div>
+
+    <fieldset class="voice">
+      <legend class="field">Voice</legend>
+      <div class="tabs">
+        <label><input type="radio" name="mode" value="design" checked><span>Design a new voice</span></label>
+        <label><input type="radio" name="mode" value="clone"><span>Clone a sample voice</span></label>
+      </div>
+
+      <div id="clone" hidden>
+        <div class="chips" id="voices" role="group" aria-label="Saved voices"></div>
+        <div class="row">
+          <label class="button" for="file">Choose audio file</label><input id="file" type="file" accept="audio/*,video/*" class="sr">
+          <button type="button" id="rec">Record</button>
+          <button type="button" id="clear-ref" hidden>Remove</button>
+        </div>
+        <audio id="ref-audio" controls hidden></audio>
+        <small id="ref-info">Use 5–20 seconds of clear speech. Only use voices you have permission to use.</small>
+        <label class="field" for="ref-text">What the sample says (optional)</label>
+        <input id="ref-text" type="text" placeholder="An exact transcript makes the voice closer">
+      </div>
+
+      <div id="style-box">
+        <label class="field" for="style">Voice description or speaking style (English or Chinese)</label>
+        <input id="style" type="text" placeholder="A young woman, gentle and sweet voice">
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <details>
+        <summary>Advanced settings</summary>
+        <div class="grid">
+          <label for="steps">Diffusion steps <output id="steps-v">10</output></label>
+          <input id="steps" type="range" min="4" max="30" value="10">
+          <label for="cfg">Guidance strength (CFG) <output id="cfg-v">2.0</output></label>
+          <input id="cfg" type="range" min="1" max="3" step="0.1" value="2">
+          <label for="seed">Seed (empty = random)</label>
+          <input id="seed" type="number" min="0" max="4294967295" inputmode="numeric">
+        </div>
+      </details>
+    </fieldset>
+  </form>
+
+  <section id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title">Results</h2>
+    <ol id="list"></ol>
+  </section>
+
+  <div class="read">
+    <section>
+      <h2>What happens when you press Generate</h2>
+      <p>The page runs VoxCPM2, an open text-to-speech model from OpenBMB with two billion parameters. Your graphics card does the work through WebGPU, so there is no server that receives your text or your recordings.</p>
+      <p>The model reads your sentence, plans how it should sound, and paints the audio in steps of 0.16 seconds. Long text is split at sentence ends, and every part keeps the same voice. The result is a 48 kHz WAV file that you can download.</p>
+    </section>
+
+    <aside class="ad" data-slot="home" hidden><small>Advertisement</small></aside>
+
+    <section>
+      <h2>What your computer needs</h2>
+      <div class="table"><table>
+        <tr><th scope="row">Browser</th><td>A recent Chrome or Edge on a computer</td></tr>
+        <tr><th scope="row">Graphics memory</th><td>About 4 GB for the light model, 6 GB for high quality</td></tr>
+        <tr><th scope="row">First download</th><td>1.8 GB or 2.7 GB, kept by the browser afterwards</td></tr>
+        <tr><th scope="row">Speed</th><td>On an RTX 3060 laptop, 20 seconds of speech took 25 seconds</td></tr>
+      </table></div>
+    </section>
+
+    <section class="faq">
+      <h2>Common questions</h2>
+      <details><summary>Is my text or voice uploaded?</summary><p>No. Text, recordings and results stay in this browser tab. Download the results you want to keep, because closing or reloading the page clears them.</p></details>
+      <details><summary>Can I clone any voice?</summary><p>Clone your own voice, or a voice whose owner has agreed. Do not use a cloned voice to deceive people or to pretend to be someone else.</p></details>
+      <details><summary>Why does the same text sound different each time?</summary><p>Every run starts from random noise, chosen by the seed. When you like a result, copy its seed into the settings to get the same delivery again.</p></details>
+      <details><summary>It does not start. What can I try?</summary><p>Use the light model, close other programs that use the graphics card, and check that hardware acceleration is on in the browser settings.</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="foot">
+    <p>Your text and audio never leave this computer.</p>
+    <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="ads.js"></script>
+</body>
+</html>
